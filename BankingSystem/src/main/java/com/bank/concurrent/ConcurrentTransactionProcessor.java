@@ -53,12 +53,12 @@ public class ConcurrentTransactionProcessor {
                 try {
                     bankingService.transfer(task.fromId(), task.toId(), task.amount());
                     successCount.incrementAndGet();
-                    return String.format("OK   | ₹%.2f: Acc%d → Acc%d [Thread: %s]",
+                    return String.format("OK   | Rs.%.2f: Acc%d → Acc%d [Thread: %s]",
                             task.amount(), task.fromId(), task.toId(),
                             Thread.currentThread().getName());
                 } catch (Exception e) {
                     failureCount.incrementAndGet();
-                    return String.format("FAIL | ₹%.2f: Acc%d → Acc%d | Reason: %s",
+                    return String.format("FAIL | Rs.%.2f: Acc%d → Acc%d | Reason: %s",
                             task.amount(), task.fromId(), task.toId(), e.getMessage());
                 } finally {
                     latch.countDown(); // signal completion regardless of outcome

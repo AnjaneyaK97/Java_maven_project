@@ -76,7 +76,7 @@ public class BankingService {
                 .to(accountId).amount(amount)
                 .description("Deposit")
                 .build());
-        System.out.printf("  [D] Deposited ₹%.2f → Account %d | New Balance: ₹%.2f%n",
+        System.out.printf("  [D] Deposited Rs.%.2f → Account %d | New Balance: Rs.%.2f%n",
                 amount, accountId, acc.getBalance());
     }
 
@@ -90,7 +90,7 @@ public class BankingService {
                 .from(accountId).amount(amount)
                 .description("Withdrawal")
                 .build());
-        System.out.printf("  [W] Withdrew ₹%.2f ← Account %d | New Balance: ₹%.2f%n",
+        System.out.printf("  [W] Withdrew Rs.%.2f ← Account %d | New Balance: Rs.%.2f%n",
                 amount, accountId, acc.getBalance());
     }
 
@@ -114,7 +114,7 @@ public class BankingService {
 
         // Semaphore: throttle high-value transfers
         if (isHighValue) {
-            System.out.printf("  [~] High-value transfer ₹%.2f queued for compliance check...%n", amount);
+            System.out.printf("  [~] High-value transfer Rs.%.2f queued for compliance check...%n", amount);
             highValueSemaphore.acquire(); // blocks if 3 already in progress
         }
 
@@ -138,8 +138,8 @@ public class BankingService {
                             .description(isHighValue ? "High-value transfer (compliance approved)" : "Transfer")
                             .build());
 
-                    System.out.printf("  [T] Transferred ₹%.2f: Account %d → Account %d | "
-                                    + "Balances: ₹%.2f / ₹%.2f%n",
+                    System.out.printf("  [T] Transferred Rs.%.2f: Account %d → Account %d | "
+                                    + "Balances: Rs.%.2f / Rs.%.2f%n",
                             amount, fromId, toId, from.getBalance(), to.getBalance());
                 }
             }
@@ -160,7 +160,7 @@ public class BankingService {
                 .to(accountId).amount(interest)
                 .description(String.format("Annual interest @ %.0f%%", rate * 100))
                 .build());
-        System.out.printf("  [I] Interest ₹%.2f credited → Account %d | New Balance: ₹%.2f%n",
+        System.out.printf("  [I] Interest Rs.%.2f credited → Account %d | New Balance: Rs.%.2f%n",
                 interest, accountId, acc.getBalance());
     }
 

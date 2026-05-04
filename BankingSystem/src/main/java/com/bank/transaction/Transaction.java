@@ -68,7 +68,7 @@ public final class Transaction {
 
     @Override
     public String toString() {
-        return String.format("[TX#%04d | %s | %s | ₹%.2f | %s | %s]",
+        return String.format("[TX#%04d | %s | %s | Rs.%.2f | %s | %s]",
                 txNumber, txId, type, amount, status, timestamp.toLocalTime());
     }
 }

@@ -38,7 +38,7 @@ public class FraudDetector {
                         FraudAlert alert = new FraudAlert(
                                 tx.getTxId(),
                                 FraudAlert.AlertType.LARGE_TRANSACTION,
-                                String.format("Transaction ₹%.2f exceeds threshold ₹%.2f",
+                                String.format("Transaction Rs.%.2f exceeds threshold Rs.%.2f",
                                         tx.getAmount(), LARGE_TX_THRESHOLD)
                         );
                         alertLog.add(alert); // CopyOnWriteArrayList handles concurrency

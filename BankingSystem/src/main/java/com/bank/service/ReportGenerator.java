@@ -53,18 +53,18 @@ public class ReportGenerator {
         double totalAssets = accounts.stream().mapToDouble(BankAccount::getBalance).sum();
 
         StringBuilder sb = new StringBuilder();
-        sb.append("  ╔══════════════════ ACCOUNT SUMMARY ══════════════════╗\n");
+        sb.append("  +══════════════════ ACCOUNT SUMMARY ══════════════════+\n");
         accounts.forEach(a -> sb.append(String.format(
-                "  ║  Acc %-4d | %-12s | %-15s | ₹%,10.2f %s║\n",
+                "  |  Acc %-4d | %-12s | %-15s | Rs.%,10.2f %s|\n",
                 a.getAccountId(),
                 a.getOwnerName(),
                 a.getAccountType().getDisplayName(),
                 a.getBalance(),
                 a.isFrozen() ? "[FROZEN] " : "         "
         )));
-        sb.append("  ╠══════════════════════════════════════════════════════╣\n");
-        sb.append(String.format("  ║  TOTAL BANK ASSETS: ₹%,30.2f         ║\n", totalAssets));
-        sb.append("  ╚══════════════════════════════════════════════════════╝");
+        sb.append("  +══════════════════════════════════════════════════════+\n");
+        sb.append(String.format("  |  TOTAL BANK ASSETS: Rs.%,30.2f         |\n", totalAssets));
+        sb.append("  +══════════════════════════════════════════════════════+");
         return sb.toString();
     }
 
@@ -79,12 +79,12 @@ public class ReportGenerator {
                 .sum();
 
         StringBuilder sb = new StringBuilder();
-        sb.append("  ╔═════════════════ TRANSACTION SUMMARY ═══════════════╗\n");
-        sb.append(String.format("  ║  Total Transactions  : %-28d ║\n", txList.size()));
+        sb.append("  +═════════════════ TRANSACTION SUMMARY ═══════════════+\n");
+        sb.append(String.format("  |  Total Transactions  : %-28d |\n", txList.size()));
         typeCounts.forEach((type, count) ->
-                sb.append(String.format("  ║    %-18s : %-28d ║\n", type, count)));
-        sb.append(String.format("  ║  Total Volume        : ₹%,26.2f ║\n", totalVolume));
-        sb.append("  ╚══════════════════════════════════════════════════════╝");
+                sb.append(String.format("  |    %-18s : %-28d |\n", type, count)));
+        sb.append(String.format("  |  Total Volume        : Rs.%,26.2f |\n", totalVolume));
+        sb.append("  +══════════════════════════════════════════════════════+");
         return sb.toString();
     }
 }
